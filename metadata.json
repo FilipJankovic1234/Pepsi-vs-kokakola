@@ -1,0 +1,6 @@
+{
+  "name": "Coca-Cola vs. Pepsi: Marketing, prodaja i bitka za kupce",
+  "description": "Interaktivna prezentacija za predmet Preduzetništvo: nastanak brendova, razvoj od 2024. do 2026. godine, prodajne metode i večno rivalstvo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

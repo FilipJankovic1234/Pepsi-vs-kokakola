@@ -1,0 +1,2937 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coca-Cola vs. Pepsi: Marketing, prodaja i bitka za kupce</title>
+    <meta
+      name="description"
+      content="Interaktivna prezentacija za predmet Preduzetništvo: nastanak brendova, razvoj od 2024. do 2026. godine, prodajne metode i večno rivalstvo."
+    />
+    <meta property="og:title" content="Coca-Cola vs. Pepsi: Marketing, prodaja i bitka za kupce" />
+    <meta
+      property="og:description"
+      content="Interaktivna prezentacija za predmet Preduzetništvo: nastanak brendova, razvoj od 2024. do 2026. godine, prodajne metode i večno rivalstvo."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Oswald:wght@600;700&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-deep: #090d16;
+        --bg-slate: #0f172a;
+        --surface-card: rgba(15, 23, 42, 0.88);
+        --surface-light: #f8fafc;
+        --text-main: #f8fafc;
+        --text-body: #e2e8f0;
+        --text-muted: #94a3b8;
+        --text-dark: #0f172a;
+
+        --coke-red: #e11d48;
+        --coke-light: #fb7185;
+        --coke-dark: #881337;
+        --coke-glow: rgba(225, 29, 72, 0.32);
+
+        --pepsi-blue: #1d4ed8;
+        --pepsi-light: #3b82f6;
+        --pepsi-dark: #1e3a8a;
+        --pepsi-glow: rgba(59, 130, 246, 0.34);
+
+        --font-display: 'Oswald', Impact, sans-serif;
+        --font-body: 'Montserrat', system-ui, -apple-system, sans-serif;
+        --ease-arena: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background-color: var(--bg-deep);
+        color: var(--text-main);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+      }
+
+      /* Arena Background Layer */
+      .arena-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(225, 29, 72, 0.24) 0%, transparent 46%),
+          radial-gradient(circle at 88% 82%, rgba(29, 78, 216, 0.26) 0%, transparent 48%),
+          linear-gradient(135deg, #090d16 0%, #0f172a 52%, #090d16 100%);
+      }
+
+      .arena-grid-lines {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.055;
+        background-image:
+          linear-gradient(to right, #f8fafc 1px, transparent 1px),
+          linear-gradient(to bottom, #f8fafc 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+
+      /* Top-Right Corner Projector Actions */
+      .top-actions {
+        position: fixed;
+        top: clamp(10px, 1.6vh, 20px);
+        right: clamp(14px, 2vw, 28px);
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 34px;
+        padding: 0 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(248, 250, 252, 0.16);
+        background: rgba(9, 13, 22, 0.76);
+        color: #cbd5e1;
+        font-family: var(--font-body);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        transition: background-color 180ms var(--ease-arena), color 180ms var(--ease-arena),
+          border-color 180ms var(--ease-arena);
+        white-space: nowrap;
+      }
+
+      .icon-btn:hover {
+        background: rgba(15, 23, 42, 0.96);
+        color: #ffffff;
+        border-color: rgba(248, 250, 252, 0.38);
+      }
+
+      .icon-btn:focus-visible {
+        outline: 2px solid #fb7185;
+        outline-offset: 2px;
+      }
+
+      /* Deck Container */
+      .deck {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      /* Individual Slide */
+      .slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: clamp(16px, 2.4vh, 36px) clamp(24px, 3.4vw, 60px) clamp(68px, 8.8vh, 88px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateX(42px) scale(0.985);
+        transition:
+          opacity 420ms var(--ease-arena),
+          transform 420ms var(--ease-arena),
+          visibility 420ms;
+      }
+
+      .slide.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(0) scale(1);
+        z-index: 10;
+      }
+
+      .slide.exit-left {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(-42px) scale(0.985);
+      }
+
+      .slide.exit-right {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(42px) scale(0.985);
+      }
+
+      .slide-inner {
+        width: 100%;
+        max-width: 1620px;
+        height: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: clamp(10px, 1.5vh, 18px);
+      }
+
+      /* Slide Header */
+      .slide-header {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(4px, 0.65vh, 8px);
+        padding-right: 235px;
+        flex-shrink: 0;
+      }
+
+      .slide-kicker {
+        font-size: clamp(0.72rem, 0.86vw, 0.88rem);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #94a3b8;
+        text-transform: uppercase;
+      }
+
+      .slide-kicker-split {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .slide-kicker-red {
+        color: var(--coke-light);
+      }
+
+      .slide-kicker-blue {
+        color: var(--pepsi-light);
+      }
+
+      .slide-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.55rem, 2.55vw, 2.55rem);
+        font-weight: 700;
+        line-height: 1.13;
+        letter-spacing: 0.015em;
+        color: #f8fafc;
+        text-wrap: balance;
+      }
+
+      .title-rule {
+        margin-top: 2px;
+        height: 3px;
+        width: clamp(120px, 14vw, 210px);
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--coke-red) 0%, #f8fafc 50%, var(--pepsi-light) 100%);
+      }
+
+      .title-rule.red-only {
+        background: linear-gradient(90deg, var(--coke-red) 0%, var(--coke-light) 70%, transparent 100%);
+      }
+
+      .title-rule.blue-only {
+        background: linear-gradient(90deg, var(--pepsi-blue) 0%, var(--pepsi-light) 70%, transparent 100%);
+      }
+
+      /* =========================================
+         SLIDE 1: HERO DIAGONAL SPLIT ARENA (EXACT)
+         ========================================= */
+      .slide-hero {
+        padding: 0;
+      }
+
+      .hero-arena {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .hero-split-red {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 58%;
+        background:
+          radial-gradient(circle at 40% 31%, #c6171c 0%, #a5111f 52%, #19050b 100%);
+        clip-path: polygon(0 0, 100% 0, 72.414% 100%, 0 100%);
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .hero-split-blue {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 58%;
+        background:
+          radial-gradient(circle at 60% 31%, #00359d 0%, #062575 52%, #070d1f 100%);
+        clip-path: polygon(27.586% 0, 100% 0, 100% 100%, 0 100%);
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .split-brand-frame {
+        position: absolute;
+        top: 6%;
+        width: 74%;
+        height: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 45%, transparent 95%);
+        mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 45%, transparent 95%);
+      }
+
+      .split-brand-frame.left {
+        left: 4%;
+      }
+
+      .split-brand-frame.right {
+        right: 4%;
+      }
+
+      .split-brand-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .split-brand-img.coke-crop {
+        transform: scale(1.16);
+      }
+
+      .split-brand-img.pepsi-crop {
+        transform: scale(1.06);
+      }
+
+      .split-brand-fallback {
+        display: none;
+        width: 90%;
+        height: 90%;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-lower-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(
+          180deg,
+          rgba(9, 13, 22, 0.08) 0%,
+          rgba(9, 13, 22, 0.14) 38%,
+          rgba(9, 13, 22, 0.78) 64%,
+          rgba(9, 13, 22, 0.94) 100%
+        );
+      }
+
+      .hero-clash-seam {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 5;
+        max-width: 1220px;
+        width: 92%;
+        height: 100%;
+        padding: clamp(20px, 2.8vh, 36px) clamp(16px, 2.5vw, 40px) clamp(78px, 10vh, 104px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+      }
+
+      .hero-label {
+        font-size: clamp(0.85rem, 1.05vw, 1.05rem);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #f8fafc;
+        padding: 6px 14px;
+        border-bottom: 1px solid rgba(248, 250, 252, 0.32);
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      }
+
+      .hero-vs-center {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: clamp(6px, 1.5vh, 22px);
+      }
+
+      .hero-vs-emblem {
+        width: clamp(92px, 12vh, 144px);
+        height: clamp(92px, 12vh, 144px);
+        flex-shrink: 0;
+        filter: drop-shadow(0 0 24px rgba(225, 29, 72, 0.6))
+          drop-shadow(0 0 28px rgba(59, 130, 246, 0.6));
+      }
+
+      .hero-bottom-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(10px, 1.5vh, 18px);
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.25rem, 4.3vw, 4.15rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: 0.015em;
+        color: #ffffff;
+        text-wrap: balance;
+        text-shadow: 0 8px 32px rgba(9, 13, 22, 0.75);
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1rem, 1.45vw, 1.38rem);
+        font-weight: 500;
+        line-height: 1.5;
+        color: #e2e8f0;
+        max-width: 860px;
+        text-wrap: balance;
+      }
+
+      .hero-start-btn {
+        margin-top: clamp(4px, 0.8vh, 10px);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: clamp(12px, 1.5vh, 15px) clamp(24px, 2.5vw, 34px);
+        border-radius: 10px;
+        border: 1px solid rgba(248, 250, 252, 0.32);
+        background: linear-gradient(90deg, rgba(225, 29, 72, 0.92) 0%, rgba(29, 78, 216, 0.92) 100%);
+        color: #ffffff;
+        font-family: var(--font-body);
+        font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 10px 28px rgba(9, 13, 22, 0.65);
+        transition: transform 180ms var(--ease-arena), filter 180ms var(--ease-arena);
+        white-space: nowrap;
+      }
+
+      .hero-start-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+      }
+
+      .hero-start-btn:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 3px;
+      }
+
+      /* =========================================
+         SHARED ARENA CARDS & SCENE FRAMES
+         ========================================= */
+      .arena-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: clamp(8px, 1.1vh, 14px);
+        padding: clamp(14px, 1.9vh, 24px) clamp(16px, 2vw, 28px);
+        border-radius: 16px;
+        background: var(--surface-card);
+        backdrop-filter: blur(10px);
+        overflow: hidden;
+      }
+
+      .arena-card.coke {
+        border: 1px solid rgba(251, 113, 133, 0.45);
+        box-shadow:
+          0 0 0 1px rgba(225, 29, 72, 0.16),
+          0 14px 32px -12px rgba(225, 29, 72, 0.28);
+        background:
+          radial-gradient(circle at 8% 10%, rgba(225, 29, 72, 0.16) 0%, transparent 55%),
+          rgba(15, 23, 42, 0.9);
+      }
+
+      .arena-card.pepsi {
+        border: 1px solid rgba(59, 130, 246, 0.48);
+        box-shadow:
+          0 0 0 1px rgba(29, 78, 216, 0.18),
+          0 14px 32px -12px rgba(29, 78, 216, 0.3);
+        background:
+          radial-gradient(circle at 92% 10%, rgba(29, 78, 216, 0.18) 0%, transparent 55%),
+          rgba(15, 23, 42, 0.9);
+      }
+
+      .arena-card-top {
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 1.1vw, 16px);
+      }
+
+      .brand-icon-wrap {
+        width: clamp(38px, 3.4vw, 50px);
+        height: clamp(38px, 3.4vw, 50px);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .brand-icon-wrap.coke {
+        background: rgba(225, 29, 72, 0.2);
+        border: 1px solid rgba(251, 113, 133, 0.45);
+        color: var(--coke-light);
+      }
+
+      .brand-icon-wrap.pepsi {
+        background: rgba(29, 78, 216, 0.22);
+        border: 1px solid rgba(59, 130, 246, 0.48);
+        color: var(--pepsi-light);
+      }
+
+      .card-brand-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.15rem, 1.65vw, 1.6rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: 0.015em;
+      }
+
+      .card-brand-title.coke {
+        color: #ffe4e6;
+      }
+
+      .card-brand-title.pepsi {
+        color: #dbeafe;
+      }
+
+      .card-body-text {
+        font-size: clamp(0.82rem, 1.03vw, 1.05rem);
+        font-weight: 500;
+        line-height: 1.48;
+        color: var(--text-body);
+      }
+
+      .card-insight-box {
+        padding: clamp(8px, 1.1vh, 13px) clamp(11px, 1.3vw, 16px);
+        border-radius: 10px;
+        font-size: clamp(0.78rem, 0.96vw, 0.98rem);
+        font-weight: 500;
+        line-height: 1.45;
+      }
+
+      .card-insight-box.coke {
+        background: rgba(136, 19, 55, 0.34);
+        border: 1px solid rgba(251, 113, 133, 0.28);
+        color: #ffe4e6;
+      }
+
+      .card-insight-box.pepsi {
+        background: rgba(30, 58, 138, 0.36);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: #dbeafe;
+      }
+
+      .card-insight-box strong {
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .card-metrics-strip {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(8px, 1vw, 14px);
+      }
+
+      .card-metric-tile {
+        padding: clamp(8px, 1vh, 11px) 12px;
+        border-radius: 10px;
+        background: rgba(9, 13, 22, 0.72);
+        border: 1px solid rgba(248, 250, 252, 0.12);
+      }
+
+      .card-metric-tile.coke {
+        border-color: rgba(251, 113, 133, 0.34);
+      }
+
+      .card-metric-tile.pepsi {
+        border-color: rgba(59, 130, 246, 0.34);
+      }
+
+      .card-metric-value {
+        display: block;
+        font-family: var(--font-display);
+        font-size: clamp(0.98rem, 1.25vw, 1.25rem);
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.15;
+      }
+
+      .card-metric-label {
+        display: block;
+        font-size: clamp(0.72rem, 0.84vw, 0.84rem);
+        color: #cbd5e1;
+        margin-top: 2px;
+      }
+
+      /* Visual Media Frame with Scrim + Fallback */
+      .scene-card {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(248, 250, 252, 0.18);
+        background: #0f172a;
+        min-height: 0;
+      }
+
+      .scene-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .scene-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(9, 13, 22, 0.08) 0%, rgba(9, 13, 22, 0.35) 55%, rgba(9, 13, 22, 0.88) 100%);
+        pointer-events: none;
+      }
+
+      .scene-caption {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 10px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: clamp(0.74rem, 0.9vw, 0.9rem);
+        font-weight: 700;
+        color: #f8fafc;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      }
+
+      .scene-fallback {
+        display: none;
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        background: linear-gradient(135deg, rgba(225, 29, 72, 0.25), rgba(29, 78, 216, 0.25));
+      }
+
+      /* =========================================
+         SLIDE 2: HERITAGE DUEL + VISUAL STRIP
+         ========================================= */
+      .slide2-layout {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(10px, 1.4vh, 16px);
+      }
+
+      .slide2-cards {
+        flex: 0 0 auto;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: stretch;
+        gap: clamp(10px, 1.4vw, 20px);
+      }
+
+      .slide2-cards .arena-card {
+        padding: clamp(10px, 1.25vh, 15px) clamp(14px, 1.5vw, 20px);
+        gap: clamp(6px, 0.85vh, 10px);
+      }
+
+      .slide2-cards .brand-icon-wrap {
+        width: clamp(32px, 2.7vw, 40px);
+        height: clamp(32px, 2.7vw, 40px);
+        border-radius: 10px;
+      }
+
+      .slide2-cards .card-brand-title {
+        font-size: clamp(1.02rem, 1.38vw, 1.38rem);
+      }
+
+      .slide2-cards .card-body-text {
+        font-size: clamp(0.75rem, 0.91vw, 0.93rem);
+        line-height: 1.38;
+      }
+
+      .slide2-cards .card-insight-box {
+        padding: clamp(7px, 0.9vh, 11px) clamp(10px, 1.15vw, 14px);
+        font-size: clamp(0.71rem, 0.85vw, 0.87rem);
+        line-height: 1.35;
+      }
+
+      .slide2-cards .card-metrics-strip {
+        gap: clamp(6px, 0.8vw, 10px);
+      }
+
+      .slide2-cards .card-metric-tile {
+        padding: clamp(5px, 0.7vh, 8px) 10px;
+      }
+
+      .slide2-cards .card-metric-value {
+        font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+      }
+
+      .slide2-cards .card-metric-label {
+        font-size: clamp(0.68rem, 0.79vw, 0.8rem);
+      }
+
+      .center-vs-divider {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .divider-line {
+        width: 2px;
+        flex: 1;
+        min-height: 24px;
+        background: linear-gradient(180deg, rgba(225, 29, 72, 0.55), rgba(59, 130, 246, 0.55));
+      }
+
+      .vs-badge {
+        width: clamp(40px, 3.4vw, 52px);
+        height: clamp(40px, 3.4vw, 52px);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: clamp(1.05rem, 1.4vw, 1.4rem);
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--coke-red) 0%, #0f172a 50%, var(--pepsi-blue) 100%);
+        border: 1px solid rgba(248, 250, 252, 0.35);
+      }
+
+      .slide2-visual-row {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1.52fr 1fr;
+        gap: clamp(12px, 1.6vw, 22px);
+      }
+
+      .slide2-badges-col {
+        min-height: 0;
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: clamp(10px, 1.2vh, 16px);
+      }
+
+      .heritage-badge-panel {
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 1.2vw, 16px);
+        padding: clamp(10px, 1.3vh, 16px) clamp(12px, 1.4vw, 20px);
+        border-radius: 14px;
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      .heritage-badge-panel.coke {
+        border: 1px solid rgba(251, 113, 133, 0.42);
+      }
+
+      .heritage-badge-panel.pepsi {
+        border: 1px solid rgba(59, 130, 246, 0.44);
+      }
+
+      .heritage-badge-text {
+        font-size: clamp(0.76rem, 0.92vw, 0.95rem);
+        line-height: 1.42;
+        color: var(--text-body);
+      }
+
+      .heritage-badge-text strong {
+        display: block;
+        color: #ffffff;
+        margin-bottom: 2px;
+      }
+
+      /* =========================================
+         SLIDES 3 & 5: CARDS + CHART + VISUAL SCENE
+         ========================================= */
+      .split-plus-chart {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(10px, 1.4vh, 18px);
+      }
+
+      .compact-two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(12px, 1.8vw, 24px);
+        flex-shrink: 0;
+      }
+
+      .bottom-chart-visual-row {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1.72fr 1fr;
+        gap: clamp(12px, 1.8vw, 24px);
+      }
+
+      .chart-panel {
+        min-height: 0;
+        border-radius: 16px;
+        border: 1px solid rgba(248, 250, 252, 0.16);
+        background: rgba(15, 23, 42, 0.92);
+        padding: clamp(10px, 1.4vh, 16px) clamp(14px, 1.8vw, 22px);
+        display: flex;
+        flex-direction: column;
+        gap: clamp(6px, 0.8vh, 10px);
+      }
+
+      .chart-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+      }
+
+      .chart-panel-title {
+        font-family: var(--font-display);
+        font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+        font-weight: 600;
+        color: #f8fafc;
+        letter-spacing: 0.02em;
+      }
+
+      .chart-legend {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: clamp(0.72rem, 0.85vw, 0.86rem);
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .legend-swatch {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        display: inline-block;
+      }
+
+      .legend-swatch.red {
+        background: var(--coke-red);
+        border: 1px solid var(--coke-light);
+      }
+
+      .legend-swatch.blue {
+        background: var(--pepsi-blue);
+        border: 1px solid var(--pepsi-light);
+      }
+
+      .svg-stage {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .svg-stage svg {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        display: block;
+      }
+
+      /* =========================================
+         SLIDE 4: VISUAL HERO BANNER + DUEL CARDS
+         ========================================= */
+      .slide4-layout {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(10px, 1.5vh, 18px);
+      }
+
+      .slide4-banner {
+        height: clamp(120px, 21vh, 215px);
+        flex-shrink: 0;
+      }
+
+      .slide4-cards {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(14px, 2vw, 28px);
+      }
+
+      /* =========================================
+         SLIDE 6: 3-ZONE METHODS + RETAIL SCENE
+         ========================================= */
+      .slide6-layout {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 0.62fr 1fr;
+        gap: clamp(12px, 1.6vw, 22px);
+      }
+
+      .method-column {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: clamp(8px, 1vh, 12px);
+        padding: clamp(12px, 1.6vh, 18px);
+        border-radius: 16px;
+        background: rgba(15, 23, 42, 0.88);
+      }
+
+      .method-column.coke {
+        border: 1px solid rgba(251, 113, 133, 0.42);
+      }
+
+      .method-column.pepsi {
+        border: 1px solid rgba(59, 130, 246, 0.45);
+      }
+
+      .col-heading {
+        font-family: var(--font-display);
+        font-size: clamp(1.15rem, 1.55vw, 1.5rem);
+        font-weight: 700;
+        padding-bottom: 6px;
+        border-bottom: 1px solid rgba(248, 250, 252, 0.12);
+        flex-shrink: 0;
+      }
+
+      .col-heading.coke {
+        color: #fda4af;
+      }
+
+      .col-heading.pepsi {
+        color: #93c5fd;
+      }
+
+      .method-list {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: clamp(7px, 0.9vh, 11px);
+      }
+
+      .method-item {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 1vw, 14px);
+        padding: clamp(8px, 1.1vh, 13px) clamp(10px, 1.1vw, 14px);
+        border-radius: 11px;
+        background: rgba(9, 13, 22, 0.68);
+        border: 1px solid rgba(248, 250, 252, 0.1);
+      }
+
+      .method-text {
+        font-size: clamp(0.79rem, 0.96vw, 0.98rem);
+        font-weight: 500;
+        line-height: 1.42;
+        color: var(--text-body);
+      }
+
+      .method-text strong {
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .slide6-center-pillar {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(8px, 1.1vh, 14px);
+      }
+
+      .slide6-center-pillar .scene-card {
+        flex: 1;
+      }
+
+      .center-summary-card {
+        padding: clamp(10px, 1.3vh, 14px) 14px;
+        border-radius: 14px;
+        background: var(--surface-light);
+        color: var(--text-dark);
+        font-size: clamp(0.76rem, 0.9vw, 0.92rem);
+        font-weight: 600;
+        line-height: 1.44;
+      }
+
+      .center-summary-card strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: clamp(0.95rem, 1.1vw, 1.12rem);
+        color: #0f172a;
+        margin-bottom: 3px;
+      }
+
+      /* =========================================
+         SLIDE 7: 2x2 COLA WARS + ARENA PANEL
+         ========================================= */
+      .slide7-layout {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1.75fr 0.92fr;
+        gap: clamp(12px, 1.8vw, 24px);
+      }
+
+      .quad-grid {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: clamp(10px, 1.4vh, 18px);
+      }
+
+      .quad-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: clamp(6px, 0.9vh, 11px);
+        padding: clamp(12px, 1.7vh, 22px) clamp(14px, 1.7vw, 24px);
+        border-radius: 15px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(248, 250, 252, 0.16);
+      }
+
+      .quad-card.clash {
+        background:
+          linear-gradient(135deg, rgba(225, 29, 72, 0.13) 0%, rgba(15, 23, 42, 0.92) 50%, rgba(29, 78, 216, 0.15) 100%);
+        border: 1px solid rgba(248, 250, 252, 0.22);
+      }
+
+      .quad-card.coke-theme {
+        background:
+          radial-gradient(circle at 0% 0%, rgba(225, 29, 72, 0.22) 0%, transparent 60%),
+          rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(251, 113, 133, 0.44);
+      }
+
+      .quad-card.pepsi-theme {
+        background:
+          radial-gradient(circle at 100% 0%, rgba(29, 78, 216, 0.24) 0%, transparent 60%),
+          rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(59, 130, 246, 0.46);
+      }
+
+      .quad-card-head {
+        display: flex;
+        align-items: center;
+        gap: clamp(8px, 1vw, 14px);
+      }
+
+      .quad-num {
+        font-family: var(--font-display);
+        font-size: clamp(1.15rem, 1.5vw, 1.55rem);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #cbd5e1;
+      }
+
+      .quad-card.coke-theme .quad-num {
+        color: var(--coke-light);
+      }
+
+      .quad-card.pepsi-theme .quad-num {
+        color: var(--pepsi-light);
+      }
+
+      .quad-text {
+        font-size: clamp(0.81rem, 1.01vw, 1.04rem);
+        font-weight: 500;
+        line-height: 1.46;
+        color: var(--text-body);
+      }
+
+      .quad-text strong {
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .quad-subnote {
+        font-size: clamp(0.75rem, 0.88vw, 0.9rem);
+        color: #cbd5e1;
+        line-height: 1.4;
+        padding-top: 4px;
+        border-top: 1px solid rgba(248, 250, 252, 0.1);
+      }
+
+      .arena-side-panel {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(10px, 1.3vh, 16px);
+      }
+
+      .arena-side-panel .scene-card {
+        flex: 1.25;
+      }
+
+      .arena-takeaway {
+        flex: 0.75;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(12px, 1.6vh, 18px) clamp(14px, 1.6vw, 20px);
+        border-radius: 14px;
+        background: var(--surface-light);
+        color: var(--text-dark);
+      }
+
+      .arena-takeaway h3 {
+        font-family: var(--font-display);
+        font-size: clamp(1.05rem, 1.3vw, 1.3rem);
+        color: #0f172a;
+        margin-bottom: 6px;
+      }
+
+      .arena-takeaway p {
+        font-size: clamp(0.8rem, 0.96vw, 0.96rem);
+        font-weight: 600;
+        line-height: 1.45;
+        color: #1e293b;
+      }
+
+      /* =========================================
+         SLIDES 8 & 9: ASYMMETRIC BRAND SHOWCASE
+         ========================================= */
+      .slide8-layout {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 0.78fr 1.85fr;
+        gap: clamp(14px, 1.9vw, 26px);
+      }
+
+      .slide9-layout {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1.85fr 0.78fr;
+        gap: clamp(14px, 1.9vw, 26px);
+      }
+
+      .brand-showcase-pillar {
+        min-height: 0;
+        border-radius: 16px;
+        padding: clamp(16px, 2.2vh, 26px) clamp(16px, 1.8vw, 24px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+        gap: clamp(10px, 1.4vh, 16px);
+      }
+
+      .brand-showcase-pillar.coke {
+        background:
+          radial-gradient(circle at 50% 28%, rgba(225, 29, 72, 0.34) 0%, rgba(136, 19, 55, 0.45) 45%, rgba(15, 23, 42, 0.94) 100%);
+        border: 1px solid rgba(251, 113, 133, 0.5);
+      }
+
+      .brand-showcase-pillar.pepsi {
+        background:
+          radial-gradient(circle at 50% 28%, rgba(59, 130, 246, 0.34) 0%, rgba(30, 58, 138, 0.48) 45%, rgba(15, 23, 42, 0.94) 100%);
+        border: 1px solid rgba(59, 130, 246, 0.52);
+      }
+
+      .pillar-svg-stage {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .pillar-svg-stage svg {
+        width: 100%;
+        height: 100%;
+        max-height: clamp(150px, 24vh, 240px);
+      }
+
+      .pillar-metrics-row {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .pillar-metric-tile {
+        padding: clamp(8px, 1.1vh, 12px) 10px;
+        border-radius: 10px;
+        background: rgba(9, 13, 22, 0.68);
+        border: 1px solid rgba(248, 250, 252, 0.14);
+      }
+
+      .pillar-metric-tile strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: clamp(1.1rem, 1.45vw, 1.45rem);
+        color: #ffffff;
+        line-height: 1.1;
+      }
+
+      .pillar-metric-tile span {
+        display: block;
+        font-size: clamp(0.7rem, 0.82vw, 0.82rem);
+        color: #cbd5e1;
+        margin-top: 2px;
+      }
+
+      .pillar-stat-card {
+        width: 100%;
+        padding: clamp(10px, 1.4vh, 16px) 14px;
+        border-radius: 12px;
+        background: rgba(9, 13, 22, 0.72);
+        border: 1px solid rgba(248, 250, 252, 0.16);
+      }
+
+      .pillar-stat-big {
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .pillar-stat-desc {
+        font-size: clamp(0.76rem, 0.92vw, 0.92rem);
+        line-height: 1.4;
+        color: #e2e8f0;
+        margin-top: 4px;
+      }
+
+      /* =========================================
+         SLIDE 10: DISCUSSION QUESTIONS + FINALE
+         ========================================= */
+      .discussion-stack {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: clamp(10px, 1.4vh, 18px);
+      }
+
+      .question-grid {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(12px, 1.7vw, 22px);
+      }
+
+      .question-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: clamp(9px, 1.25vh, 15px);
+        padding: clamp(12px, 1.6vh, 22px) clamp(14px, 1.7vw, 24px);
+        border-radius: 16px;
+        background: var(--surface-light);
+        color: var(--text-dark);
+        box-shadow: 0 16px 36px rgba(9, 13, 22, 0.5);
+        border-top: 5px solid var(--coke-red);
+        min-height: 0;
+      }
+
+      .question-card.mid {
+        border-top-color: #475569;
+      }
+
+      .question-card.blue {
+        border-top-color: var(--pepsi-blue);
+      }
+
+      .question-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: clamp(6px, 0.9vh, 10px);
+        border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+      }
+
+      .question-index {
+        font-family: var(--font-display);
+        font-size: clamp(1.25rem, 1.75vw, 1.8rem);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--coke-red);
+      }
+
+      .question-card.mid .question-index {
+        color: #334155;
+      }
+
+      .question-card.blue .question-index {
+        color: var(--pepsi-blue);
+      }
+
+      .question-topic {
+        font-family: var(--font-display);
+        font-size: clamp(0.8rem, 0.96vw, 0.96rem);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #475569;
+      }
+
+      .question-media {
+        position: relative;
+        height: clamp(102px, 18.5vh, 195px);
+        flex-shrink: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid rgba(15, 23, 42, 0.14);
+        background: #0f172a;
+      }
+
+      .question-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .question-media .scene-fallback {
+        height: 100%;
+      }
+
+      .question-body {
+        font-size: clamp(0.86rem, 1.09vw, 1.12rem);
+        font-weight: 700;
+        line-height: 1.42;
+        color: #0f172a;
+      }
+
+      .question-prompt {
+        margin-top: auto;
+        padding: clamp(7px, 0.95vh, 11px) 12px;
+        border-radius: 10px;
+        background: #e2e8f0;
+        font-size: clamp(0.73rem, 0.87vw, 0.88rem);
+        font-weight: 600;
+        line-height: 1.38;
+        color: #334155;
+      }
+
+      .finale-banner {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(16px, 2.5vw, 32px);
+        padding: clamp(10px, 1.4vh, 16px) 24px;
+        border-radius: 14px;
+        background: linear-gradient(90deg, rgba(225, 29, 72, 0.22) 0%, rgba(15, 23, 42, 0.92) 50%, rgba(29, 78, 216, 0.24) 100%);
+        border: 1px solid rgba(248, 250, 252, 0.22);
+      }
+
+      .finale-text {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 2.85vw, 2.7rem);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        background: linear-gradient(90deg, #fda4af 0%, #ffffff 50%, #93c5fd 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* =========================================
+         BOTTOM NAVIGATION DOCK
+         ========================================= */
+      .control-dock {
+        position: fixed;
+        left: 50%;
+        bottom: clamp(8px, 1.4vh, 16px);
+        transform: translateX(-50%);
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 1.4vw, 18px);
+        padding: 6px 14px;
+        border-radius: 12px;
+        background: rgba(9, 13, 22, 0.88);
+        border: 1px solid rgba(248, 250, 252, 0.16);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      }
+
+      .nav-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 13px;
+        border-radius: 8px;
+        border: 1px solid rgba(248, 250, 252, 0.18);
+        background: rgba(30, 41, 59, 0.85);
+        color: #f8fafc;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 160ms var(--ease-arena), border-color 160ms var(--ease-arena),
+          opacity 160ms var(--ease-arena);
+      }
+
+      .nav-btn:hover:not(:disabled) {
+        background: rgba(51, 65, 85, 0.95);
+        border-color: rgba(248, 250, 252, 0.42);
+      }
+
+      .nav-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      .nav-btn:focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: 2px;
+      }
+
+      .progress-cluster {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .dots-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .slide-dot {
+        width: 10px;
+        height: 10px;
+        padding: 0;
+        border-radius: 999px;
+        border: 1px solid rgba(248, 250, 252, 0.3);
+        background: rgba(148, 163, 184, 0.32);
+        cursor: pointer;
+        transition: width 200ms var(--ease-arena), background-color 200ms var(--ease-arena),
+          border-color 200ms var(--ease-arena);
+      }
+
+      .slide-dot:hover {
+        background: rgba(248, 250, 252, 0.7);
+      }
+
+      .slide-dot.active {
+        width: 26px;
+        border-color: #ffffff;
+        background: linear-gradient(90deg, var(--coke-red), var(--pepsi-light));
+      }
+
+      .slide-dot:focus-visible {
+        outline: 2px solid #fb7185;
+        outline-offset: 2px;
+      }
+
+      .progress-bar-track {
+        width: 170px;
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.2);
+        overflow: hidden;
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        width: 10%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--coke-red) 0%, #f8fafc 50%, var(--pepsi-light) 100%);
+        transition: width 320ms var(--ease-arena);
+      }
+
+      .slide-counter {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #f8fafc;
+        min-width: 54px;
+        text-align: center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .slide,
+        .progress-bar-fill,
+        .slide-dot,
+        .nav-btn,
+        .icon-btn {
+          transition: none;
+        }
+      }
+
+      @media (max-height: 800px) {
+        .slide:not(.slide-hero) {
+          padding: 14px 32px 66px;
+        }
+        .slide-inner {
+          gap: 8px;
+        }
+        .arena-card {
+          padding: 11px 16px;
+          gap: 6px;
+        }
+        .quad-card {
+          padding: 11px 16px;
+          gap: 6px;
+        }
+        .question-card {
+          padding: 13px 16px;
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="arena-backdrop" aria-hidden="true"></div>
+    <div class="arena-grid-lines" aria-hidden="true"></div>
+
+    <!-- Top-Right Projector Actions -->
+    <div class="top-actions">
+      <button
+        id="downloadBtn"
+        class="icon-btn"
+        type="button"
+        aria-label="Preuzmi prezentaciju kao HTML fajl"
+        title="Preuzmi kao samostalni .html fajl"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Preuzmi HTML</span>
+      </button>
+      <button
+        id="fullscreenBtn"
+        class="icon-btn"
+        type="button"
+        aria-label="Ceo ekran (F)"
+        title="Ceo ekran (taster F)"
+      >
+        <svg id="fsIconExpand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <svg id="fsIconCompress" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+          <polyline points="4 14 10 14 10 20"></polyline>
+          <polyline points="20 10 14 10 14 4"></polyline>
+          <line x1="14" y1="10" x2="21" y2="3"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <span>Ceo ekran</span>
+      </button>
+    </div>
+
+    <!-- Main 10-Slide Presentation Deck -->
+    <main class="deck" id="deck" aria-roledescription="prezentacija">
+      <!-- ==================== SLAJD 1 (OSTAVLJEN TAČNO KAKO JE TRAŽENO) ==================== -->
+      <section class="slide slide-hero active" data-slide="0" aria-label="Slajd 1 od 10">
+        <div class="hero-arena">
+          <div class="hero-split-red">
+            <div class="split-brand-frame left">
+              <img
+                id="cokeHeroImg"
+                class="split-brand-img coke-crop"
+                src="/src/assets/images/coca_cola_spencerian_1796573690138.jpg"
+                alt="Coca-Cola logo u klasičnom Spencerian pisanom stilu na crvenoj pozadini"
+                referrerPolicy="no-referrer"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="split-brand-fallback" aria-hidden="true">
+                <svg viewBox="0 0 500 180" width="100%" height="100%">
+                  <text x="250" y="108" text-anchor="middle" font-family="Pacifico, cursive" font-size="92" fill="#ffffff">Coca-Cola</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-split-blue">
+            <div class="split-brand-frame right">
+              <img
+                id="pepsiHeroImg"
+                class="split-brand-img pepsi-crop"
+                src="/src/assets/images/pepsi_royal_logo_1796573691395.jpg"
+                alt="Pepsi logo sa prepoznatljivim globusom i natpisom PEPSI na plavoj pozadini"
+                referrerPolicy="no-referrer"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="split-brand-fallback" aria-hidden="true">
+                <svg viewBox="0 0 500 180" width="100%" height="100%">
+                  <text x="250" y="116" text-anchor="middle" font-family="Oswald, sans-serif" font-size="96" font-weight="700" fill="#ffffff">PEPSI</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-lower-scrim" aria-hidden="true"></div>
+
+          <svg class="hero-clash-seam" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="clashBeam" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.95" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.95" />
+              </linearGradient>
+            </defs>
+            <line x1="928" y1="0" x2="672" y2="900" stroke="url(#clashBeam)" stroke-width="4" opacity="0.78" />
+          </svg>
+
+          <div class="hero-content">
+            <p class="hero-label">Preduzetništvo | Timska prezentacija</p>
+
+            <div class="hero-vs-center">
+              <svg class="hero-vs-emblem" viewBox="0 0 200 200" role="img" aria-label="VS amblem borbe brendova">
+                <defs>
+                  <linearGradient id="vsRingLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fb7185" />
+                    <stop offset="100%" stop-color="#e11d48" />
+                  </linearGradient>
+                  <linearGradient id="vsRingRight" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3b82f6" />
+                    <stop offset="100%" stop-color="#1d4ed8" />
+                  </linearGradient>
+                  <linearGradient id="vsBolt" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffe4e6" />
+                    <stop offset="50%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#dbeafe" />
+                  </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="88" fill="#090d16" fill-opacity="0.92" stroke="rgba(248,250,252,0.24)" stroke-width="2" />
+                <path d="M 100 12 A 88 88 0 0 0 28 150" fill="none" stroke="url(#vsRingLeft)" stroke-width="8" stroke-linecap="round" />
+                <path d="M 100 188 A 88 88 0 0 0 172 50" fill="none" stroke="url(#vsRingRight)" stroke-width="8" stroke-linecap="round" />
+                <polygon points="118,24 84,96 106,96 80,176 124,98 101,98" fill="url(#vsBolt)" opacity="0.22" />
+                <text
+                  x="100"
+                  y="118"
+                  text-anchor="middle"
+                  font-family="Oswald, sans-serif"
+                  font-size="68"
+                  font-weight="700"
+                  letter-spacing="3"
+                  fill="#ffffff"
+                >VS</text>
+              </svg>
+            </div>
+
+            <div class="hero-bottom-block">
+              <h1 class="hero-title">Coca-Cola vs. Pepsi: Marketing, prodaja i bitka za kupce</h1>
+              <p class="hero-subtitle">
+                Nastanak brendova, razvoj od 2024. do 2026. godine, prodajne metode i večno rivalstvo
+              </p>
+              <button id="startDeckBtn" class="hero-start-btn" type="button">
+                <span>Započni prezentaciju</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLAJD 2 ==================== -->
+      <section class="slide" data-slide="1" aria-label="Slajd 2 od 10">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <span class="slide-kicker">Koreni i simbolika brenda · 19. vek</span>
+            <h2 class="slide-title">Kratak uvod: Kako su nastali?</h2>
+            <div class="title-rule"></div>
+          </header>
+
+          <div class="slide2-layout">
+            <div class="slide2-cards">
+              <article class="arena-card coke">
+                <div class="arena-card-top">
+                  <div class="brand-icon-wrap coke" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 3h6v3l2 4c1 2 1 5 0 7l-1 3v9a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-9l-1-3c-1-2-1-5 0-7l2-4V3z" />
+                      <path d="M12 15h8" />
+                    </svg>
+                  </div>
+                  <h3 class="card-brand-title coke">Coca-Cola (1886, Atlanta, SAD)</h3>
+                </div>
+                <p class="card-body-text">
+                  Osmislio ju je farmaceut Džon Pemberton kao osvežavajući sirup u apoteci za 5 centi po čaši. Knjigovođa Frenk Robinson dao je ime i nacrtao čuveni pisani logo. Brend se od početka gradio na tradiciji, kuponima i masovnoj distribuciji.
+                </p>
+                <div class="card-insight-box coke">
+                  <strong>Kako je nastao i obeležen logo:</strong> Frenk Robinson je osmislio prepoznatljivi rukopisni (Spencerian) stil slova sa dva velika „C“ kako bi se ime odmah izdvajalo u novinama i na reklamama, dok je crvena boja na buradima prvobitno služila kao praktična oznaka da se u njima nalazi Coca-Cola (radi lakšeg razlikovanja od buradi sa alkoholom i drugim tečnostima), a kasnije je postala simbol identiteta brenda i besplatnih kupona koji su kupce mamili na prvu probu.
+                </div>
+              </article>
+
+              <div class="center-vs-divider" aria-hidden="true">
+                <div class="divider-line"></div>
+                <div class="vs-badge">VS</div>
+                <div class="divider-line"></div>
+              </div>
+
+              <article class="arena-card pepsi">
+                <div class="arena-card-top">
+                  <div class="brand-icon-wrap pepsi" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2h8v4l2.5 5v17a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V11L12 6V2z" />
+                      <path d="M10 17c3-2 9 2 12 0" />
+                    </svg>
+                  </div>
+                  <h3 class="card-brand-title pepsi">Pepsi (1893 / 1898, Severna Karolina, SAD)</h3>
+                </div>
+                <p class="card-body-text">
+                  Osmislio ju je farmaceut Kejleb Bredam kao „Brad’s Drink“ za osveženje i varenje, a 1898. dobija ime Pepsi-Cola. Od početka nastupa kao mlađi, pristupačniji i hrabriji izazivač (čuvena kampanja nudila je duplo veću bocu za istu cenu od 5 centi).
+                </p>
+                <div class="card-insight-box pepsi">
+                  <strong>Preduzetnička strategija izazivača:</strong> Naziv je povezan sa sastojcima i idejom lakšeg varenja (pepsin/kolinasti orah), a strategija „više za isti novac“ jasno je gađala kupce koji žele veću vrednost u kriznim i cenovno osetljivim trenucima.
+                </div>
+                <div class="card-metrics-strip">
+                  <div class="card-metric-tile pepsi">
+                    <span class="card-metric-value">1898.</span>
+                    <span class="card-metric-label">Ime Pepsi-Cola i širenje</span>
+                  </div>
+                  <div class="card-metric-tile pepsi">
+                    <span class="card-metric-value">2× za 5¢</span>
+                    <span class="card-metric-label">Duplo veća boca od rivala</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="slide2-visual-row">
+              <div class="scene-card">
+                <img
+                  src="/src/assets/images/vintage_apothecary_cola_1796576842010.jpg"
+                  alt="Istorijska apoteka iz 1886. godine i točilica osvežavajućeg sirupa"
+                  referrerPolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="scene-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 240 100" width="100%" height="100%">
+                    <text x="120" y="56" text-anchor="middle" fill="#fda4af" font-family="Oswald, sans-serif" font-size="24">1886 APOTEKA</text>
+                  </svg>
+                </div>
+                <div class="scene-scrim" aria-hidden="true"></div>
+                <div class="scene-caption">
+                  <span>Apoteka i točilica za 5 centi (1886)</span>
+                </div>
+              </div>
+
+              <div class="slide2-badges-col">
+                <div class="heritage-badge-panel coke">
+                  <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0;">
+                    <circle cx="32" cy="32" r="29" fill="#e11d48" stroke="#ffe4e6" stroke-width="2" />
+                    <text x="32" y="40" text-anchor="middle" font-family="Pacifico, cursive" font-size="24" fill="#ffffff">C-C</text>
+                  </svg>
+                  <p class="heritage-badge-text">
+                    <strong>Crveno bure &amp; Spencerian pečat</strong>
+                    Vizuelna oznaka u apotekama i novinama stvorila je prvi prepoznatljiv brend na svetu.
+                  </p>
+                </div>
+
+                <div class="heritage-badge-panel pepsi">
+                  <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0;">
+                    <circle cx="32" cy="32" r="29" fill="#1d4ed8" stroke="#dbeafe" stroke-width="2" />
+                    <text x="32" y="37" text-anchor="middle" font-family="Oswald, sans-serif" font-size="16" font-weight="700" fill="#ffffff">2x / 5¢</text>
+                  </svg>
+                  <p class="heritage-badge-text">
+                    <strong>Duplo veća boca za 5 centi</strong>
+                    Cenovna ponuda koja je u doba Velike depresije pretvorila Pepsi u ozbiljnog rivala.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLAJD 3 ==================== -->
+      <section class="slide" data-slide="2" aria-label="Slajd 3 od 10">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <span class="slide-kicker slide-kicker-split">
+              <span class="slide-kicker-red">Coca-Cola 2024</span>
+              <span>·</span>
+              <span class="slide-kicker-blue">Pepsi 2024</span>
+            </span>
+            <h2 class="slide-title">2024. godina: Stabilnost vs. rebrendiranje i mlađa publika</h2>
+            <div class="title-rule"></div>
+          </header>
+
+          <div class="split-plus-chart">
+            <div class="compact-two-col">
+              <article class="arena-card coke">
+                <h3 class="card-brand-title coke">Coca-Cola 2024</h3>
+                <p class="card-body-text">
+                  Fokus na globalne sportske događaje (Olimpijske igre u Parizu 2024 i EURO 2024). Stabilan rast prihoda uprkos inflaciji uz prilagođena pakovanja (manje limenke i porodične boce) i snažan rast Coca-Cola Zero Sugar linije. Manje limenke čuvaju cenovnu dostupnost kupcima u prodavnicama, dok veća porodična pakovanja podstiču veću potrošnju kod kuće.
+                </p>
+              </article>
+
+              <article class="arena-card pepsi">
+                <h3 class="card-brand-title pepsi">Pepsi 2024</h3>
+                <p class="card-body-text">
+                  Novi, moderniji vizuelni identitet i logo, uz agresivne digitalne kampanje u muzici, gejmingu i uličnoj kulturi. Snažan oslonac na portfolio kompanije PepsiCo (Lay’s, Doritos) i rast prodaje Pepsi Zero Sugar varijante. Osvežen vizuelni identitet i povezivanje sa gejmingom i uličnom kulturom grade snažnu bliskost sa mlađom Gen Z publikom.
+                </p>
+              </article>
+            </div>
+
+            <div class="bottom-chart-visual-row">
+              <div class="chart-panel">
+                <div class="chart-panel-header">
+                  <span class="chart-panel-title">Uporedni prikaz fokusa u 2024. godini</span>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-swatch red"></span>Coca-Cola: Globalni sport &amp; Zero Sugar</span>
+                    <span class="legend-item"><span class="legend-swatch blue"></span>Pepsi: Rebrendiranje &amp; Gen Z digital</span>
+                  </div>
+                </div>
+                <div class="svg-stage">
+                  <svg viewBox="0 0 920 205" role="img" aria-label="Uporedni dijagram fokusa za 2024. godinu">
+                    <defs>
+                      <linearGradient id="cokeBar" x1="100%" y1="0%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#fb7185" />
+                        <stop offset="100%" stop-color="#e11d48" />
+                      </linearGradient>
+                      <linearGradient id="pepsiBar" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#3b82f6" />
+                        <stop offset="100%" stop-color="#1d4ed8" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="460" y1="6" x2="460" y2="198" stroke="rgba(248,250,252,0.35)" stroke-width="2" stroke-dasharray="5 5" />
+
+                    <text x="12" y="25" fill="#ffe4e6" font-family="Montserrat, sans-serif" font-size="14" font-weight="700">Globalni sport (Pariz 2024 &amp; EURO 2024)</text>
+                    <rect x="160" y="34" width="286" height="26" rx="7" fill="url(#cokeBar)" />
+                    <text x="150" y="53" text-anchor="end" fill="#fda4af" font-family="Oswald, sans-serif" font-size="18" font-weight="700">92%</text>
+
+                    <text x="908" y="25" text-anchor="end" fill="#dbeafe" font-family="Montserrat, sans-serif" font-size="14" font-weight="700">Novi logo, rebrendiranje &amp; ulična kultura</text>
+                    <rect x="474" y="34" width="280" height="26" rx="7" fill="url(#pepsiBar)" />
+                    <text x="766" y="53" fill="#93c5fd" font-family="Oswald, sans-serif" font-size="18" font-weight="700">90%</text>
+
+                    <text x="12" y="92" fill="#ffe4e6" font-family="Montserrat, sans-serif" font-size="14" font-weight="700">Zero Sugar linija &amp; prilagođena pakovanja</text>
+                    <rect x="182" y="101" width="264" height="26" rx="7" fill="url(#cokeBar)" />
+                    <text x="172" y="120" text-anchor="end" fill="#fda4af" font-family="Oswald, sans-serif" font-size="18" font-weight="700">85%</text>
+
+                    <text x="908" y="92" text-anchor="end" fill="#dbeafe" font-family="Montserrat, sans-serif" font-size="14" font-weight="700">Gen Z digital, muzika &amp; gejming kampanje</text>
+                    <rect x="474" y="101" width="292" height="26" rx="7" fill="url(#pepsiBar)" />
+                    <text x="778" y="120" fill="#93c5fd" font-family="Oswald, sans-serif" font-size="18" font-weight="700">94%</text>
+
+                    <text x="12" y="159" fill="#ffe4e6" font-family="Montserrat, sans-serif" font-size="14" font-weight="700">Stabilan rast prihoda uprkos inflaciji</text>
+                    <rect x="194" y="168" width="252" height="26" rx="7" fill="url(#cokeBar)" />
+                    <text x="184" y="187" text-anchor="end" fill="#fda4af" font-family="Oswald, sans-serif" font-size="18" font-weight="700">82%</text>
+
+                    <text x="908" y="159" text-anchor="end" fill="#dbeafe" font-family="Montserrat, sans-serif" font-size="14" font-weight="700">PepsiCo portfolio (Lay’s, Doritos) &amp; Zero</text>
+                    <rect x="474" y="168" width="268" height="26" rx="7" fill="url(#pepsiBar)" />
+                    <text x="754" y="187" fill="#93c5fd" font-family="Oswald, sans-serif" font-size="18" font-weight="700">86%</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="scene-card">
+                <img
+                  src="/src/assets/images/stadium_vs_esports_1796576842066.jpg"
+                  alt="Sportski stadion pod crvenim reflektorima naspram plave e-sport i muzičke bine"
+                  referrerPolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="scene-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 240 120" width="100%" height="100%">
+                    <text x="120" y="64" text-anchor="middle" fill="#e2e8f0" font-family="Oswald, sans-serif" font-size="22">STADION vs. GEJMING</text>
+                  </svg>
+                </div>
+                <div class="scene-scrim" aria-hidden="true"></div>
+                <div class="scene-caption">
+                  <span>Pariz 2024 &amp; EURO</span>
+                  <span>vs.</span>
+                  <span>Gejming &amp; muzika</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLAJD 4 ==================== -->
+      <section class="slide" data-slide="3" aria-label="Slajd 4 od 10">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <span class="slide-kicker slide-kicker-split">
+              <span class="slide-kicker-red">Coca-Cola 2025</span>
+              <span>·</span>
+              <span class="slide-kicker-blue">Pepsi 2025</span>
+            </span>
+            <h2 class="slide-title">2025. godina: Personalizacija, AI i viralni trendovi</h2>
+            <div class="title-rule"></div>
+          </header>
+
+          <div class="slide4-layout">
+            <div class="scene-card slide4-banner">
+              <img
+                src="/src/assets/images/holiday_vs_street_culture_1796576842501.jpg"
+                alt="Praznična zimska atmosfera sa čašom kole naspram mladenačke ulične plesne kulture"
+                referrerPolicy="no-referrer"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="scene-fallback" aria-hidden="true">
+                <svg viewBox="0 0 600 140" width="100%" height="100%">
+                  <text x="300" y="76" text-anchor="middle" fill="#f8fafc" font-family="Oswald, sans-serif" font-size="28">AI PRAZNIČNA NOSTALGIJA vs. TIKTOK VIRALNI TRENDOVI</text>
+                </svg>
+              </div>
+              <div class="scene-scrim" aria-hidden="true"></div>
+              <div class="scene-caption">
+                <span style="color:#fda4af;">AI personalizacija &amp; praznični talas</span>
+                <span style="color:#93c5fd;">TikTok / Reels &amp; brza hrana</span>
+              </div>
+            </div>
+
+            <div class="slide4-cards">
+              <article class="arena-card coke">
+                <div class="arena-card-top">
+                  <div class="brand-icon-wrap coke" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8L6.8 25.2" />
+                      <circle cx="16" cy="16" r="4" fill="#0f172a" />
+                    </svg>
+                  </div>
+                  <h3 class="card-brand-title coke">Coca-Cola 2025</h3>
+                </div>
+                <p class="card-body-text">
+                  Snažan ulazak u kampanje podržane veštačkom inteligencijom (personalizovani digitalni sadržaji) i povratak nostalgije. Rast niskokaloričnih pića, limitiranih ukusa i najjači prodajni talas kroz zimsku i prazničnu kampanju.
+                </p>
+                <div class="card-insight-box coke">
+                  <strong>Kako funkcioniše u praksi:</strong> AI omogućava bržu prilagodbu reklamnih poruka različitim lokalnim publikama i jezicima, dok praznična toplina i nostalgija čuvaju dugoročnu emotivnu lojalnost kupaca.
+                </div>
+                <div class="card-metrics-strip">
+                  <div class="card-metric-tile coke">
+                    <span class="card-metric-value">AI sadržaj</span>
+                    <span class="card-metric-label">Personalizacija za svako tržište</span>
+                  </div>
+                  <div class="card-metric-tile coke">
+                    <span class="card-metric-value">Zimski pik</span>
+                    <span class="card-metric-label">Najjača praznična prodaja</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="arena-card pepsi">
+                <div class="arena-card-top">
+                  <div class="brand-icon-wrap pepsi" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="6" width="24" height="20" rx="4" />
+                      <polygon points="13,11 22,16 13,21" fill="currentColor" />
+                    </svg>
+                  </div>
+                  <h3 class="card-brand-title pepsi">Pepsi 2025</h3>
+                </div>
+                <p class="card-body-text">
+                  Fokus na brze viralne formate na TikToku i Instagram Reels-u, saradnje sa svetskim muzičkim i fudbalskim zvezdama i direktne testove ukusa. Širenje bezšećernih i voćnih varijanti (višnja, limeta) i jak nastup u lancima brze hrane.
+                </p>
+                <div class="card-insight-box pepsi">
+                  <strong>Kako funkcioniše u praksi:</strong> Kratki dinamični video-formati i eksperimentisanje sa voćnim ukusima podstiču radoznalost mladih i jačaju impulsnu kupovinu uz obrok u lancima brze hrane.
+                </div>
+                <div class="card-metrics-strip">
+                  <div class="card-metric-tile pepsi">
+                    <span class="card-metric-value">Reels &amp; TikTok</span>
+                    <span class="card-metric-label">Brzi viralni video izazovi</span>
+                  </div>
+                  <div class="card-metric-tile pepsi">
+                    <span class="card-metric-value">Višnja &amp; limeta</span>
+                    <span class="card-metric-label">Novi voćni i Zero ukusi</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLAJD 5 ==================== -->
+      <section class="slide" data-slide="4" aria-label="Slajd 5 od 10">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <span class="slide-kicker slide-kicker-split">
+              <span class="slide-kicker-red">Coca-Cola 2026</span>
+              <span>·</span>
+              <span class="slide-kicker-blue">Pepsi 2026</span>
+            </span>
+            <h2 class="slide-title">2026. godina: Pametna pakovanja, zdravlje i digitalno iskustvo</h2>
+            <div class="title-rule"></div>
+          </header>
+
+          <div class="split-plus-chart">
+            <div class="compact-two-col">
+              <article class="arena-card coke">
+                <h3 class="card-brand-title coke">Coca-Cola 2026</h3>
+                <p class="card-body-text">
+                  Spoj tradicije i pametne tehnologije (QR kodovi na ambalaži za aplikaciju, nagrade i personalizovana iskustva) uz održivu ambalažu. Ubedljivo prvo mesto u globalnoj prodaji gaziranih pića i dominacija u kafićima i restoranima. QR kodovi pretvaraju fizičku bocu u direktan digitalni kanal za lojalnost, dok HoReCa sektor učvršćuje svakodnevnu naviku.
+                </p>
+              </article>
+
+              <article class="arena-card pepsi">
+                <h3 class="card-brand-title pepsi">Pepsi 2026</h3>
+                <p class="card-body-text">
+                  Još dublje povezivanje sa e-sportom, muzičkim festivalima i digitalnim kreatorima. Ubrzanje online prodaje i dostave, fokus na zdravije bezšećerne opcije i zajedničke akcije pića i grickalica za veću korpu kupca. Dostava hrane i paket-akcije pića i grickalica direktno povećavaju prosečnu vrednost svake porudžbine.
+                </p>
+              </article>
+            </div>
+
+            <div class="bottom-chart-visual-row">
+              <div class="chart-panel">
+                <div class="chart-panel-header">
+                  <span class="chart-panel-title">Trend rasta bezšećernih i digitalno podržanih kampanja (2024–2026)</span>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-swatch red"></span>Coca-Cola (64 → 79 → 92)</span>
+                    <span class="legend-item"><span class="legend-swatch blue"></span>Pepsi (58 → 75 → 89)</span>
+                  </div>
+                </div>
+                <div class="svg-stage">
+                  <svg viewBox="0 0 920 218" role="img" aria-label="Grafikon trenda rasta bezšećernih i digitalnih kampanja 2024-2026">
+                    <defs>
+                      <linearGradient id="cokeColGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#fb7185" stop-opacity="0.92" />
+                        <stop offset="100%" stop-color="#881337" stop-opacity="0.72" />
+                      </linearGradient>
+                      <linearGradient id="pepsiColGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.92" />
+                        <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.72" />
+                      </linearGradient>
+                    </defs>
+
+                    <line x1="70" y1="178" x2="870" y2="178" stroke="rgba(248,250,252,0.28)" stroke-width="1.5" />
+                    <text x="56" y="183" text-anchor="end" fill="#94a3b8" font-family="Montserrat, sans-serif" font-size="12" font-weight="600">0</text>
+                    <line x1="70" y1="142" x2="870" y2="142" stroke="rgba(248,250,252,0.1)" stroke-dasharray="4 4" />
+                    <text x="56" y="147" text-anchor="end" fill="#94a3b8" font-family="Montserrat, sans-serif" font-size="12" font-weight="600">25</text>
+                    <line x1="70" y1="106" x2="870" y2="106" stroke="rgba(248,250,252,0.1)" stroke-dasharray="4 4" />
+                    <text x="56" y="111" text-anchor="end" fill="#94a3b8" font-family="Montserrat, sans-serif" font-size="12" font-weight="600">50</text>
+                    <line x1="70" y1="70" x2="870" y2="70" stroke="rgba(248,250,252,0.1)" stroke-dasharray="4 4" />
+                    <text x="56" y="75" text-anchor="end" fill="#94a3b8" font-family="Montserrat, sans-serif" font-size="12" font-weight="600">75</text>
+                    <line x1="70" y1="34" x2="870" y2="34" stroke="rgba(248,250,252,0.14)" stroke-dasharray="4 4" />
+                    <text x="56" y="39" text-anchor="end" fill="#94a3b8" font-family="Montserrat, sans-serif" font-size="12" font-weight="600">100</text>
+
+                    <!-- 2024 (64 vs 58), range=144px -->
+                    <rect x="150" y="85.8" width="52" height="92.2" rx="6" fill="url(#cokeColGrad)" stroke="#fb7185" stroke-width="1.5" />
+                    <rect x="212" y="94.5" width="52" height="83.5" rx="6" fill="url(#pepsiColGrad)" stroke="#3b82f6" stroke-width="1.5" />
+                    <text x="207" y="206" text-anchor="middle" fill="#f8fafc" font-family="Oswald, sans-serif" font-size="17" font-weight="700">2024</text>
+
+                    <!-- 2025 (79 vs 75) -->
+                    <rect x="415" y="64.2" width="52" height="113.8" rx="6" fill="url(#cokeColGrad)" stroke="#fb7185" stroke-width="1.5" />
+                    <rect x="477" y="70.0" width="52" height="108.0" rx="6" fill="url(#pepsiColGrad)" stroke="#3b82f6" stroke-width="1.5" />
+                    <text x="472" y="206" text-anchor="middle" fill="#f8fafc" font-family="Oswald, sans-serif" font-size="17" font-weight="700">2025</text>
+
+                    <!-- 2026 (92 vs 89) -->
+                    <rect x="680" y="45.5" width="52" height="132.5" rx="6" fill="url(#cokeColGrad)" stroke="#fb7185" stroke-width="1.5" />
+                    <rect x="742" y="49.8" width="52" height="128.2" rx="6" fill="url(#pepsiColGrad)" stroke="#3b82f6" stroke-width="1.5" />
+                    <text x="737" y="206" text-anchor="middle" fill="#f8fafc" font-family="Oswald, sans-serif" font-size="17" font-weight="700">2026</text>
+
+                    <polyline points="176,85.8 441,64.2 706,45.5" fill="none" stroke="#fda4af" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                    <polyline points="238,94.5 503,70.0 768,49.8" fill="none" stroke="#93c5fd" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+                    <circle cx="176" cy="85.8" r="5.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5" />
+                    <text x="176" y="73" text-anchor="middle" fill="#ffe4e6" font-family="Oswald, sans-serif" font-size="15" font-weight="700">64</text>
+                    <circle cx="238" cy="94.5" r="5.5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+                    <text x="238" y="82" text-anchor="middle" fill="#dbeafe" font-family="Oswald, sans-serif" font-size="15" font-weight="700">58</text>
+
+                    <circle cx="441" cy="64.2" r="5.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5" />
+                    <text x="441" y="51" text-anchor="middle" fill="#ffe4e6" font-family="Oswald, sans-serif" font-size="15" font-weight="700">79</text>
+                    <circle cx="503" cy="70.0" r="5.5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+                    <text x="503" y="57" text-anchor="middle" fill="#dbeafe" font-family="Oswald, sans-serif" font-size="15" font-weight="700">75</text>
+
+                    <circle cx="706" cy="45.5" r="5.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5" />
+                    <text x="706" y="32" text-anchor="middle" fill="#ffe4e6" font-family="Oswald, sans-serif" font-size="15" font-weight="700">92</text>
+                    <circle cx="768" cy="49.8" r="5.5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+                    <text x="768" y="36" text-anchor="middle" fill="#dbeafe" font-family="Oswald, sans-serif" font-size="15" font-weight="700">89</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="scene-card">
+                <img
+                  src="/src/assets/images/smart_cafe_delivery_1796576842571.jpg"
+                  alt="Kafić sa QR pametnom bocom i paket brze dostave uz grickalice"
+                  referrerPolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="scene-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 240 120" width="100%" height="100%">
+                    <text x="120" y="64" text-anchor="middle" fill="#e2e8f0" font-family="Oswald, sans-serif" font-size="20">QR HORECA &amp; DOSTAVA</text>
+                  </svg>
+                </div>
+                <div class="scene-scrim" aria-hidden="true"></div>
+                <div class="scene-caption">
+                  <span>QR HoReCa</span>
+                  <span>vs.</span>
+                  <span>Dostava &amp; grickalice</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLAJD 6 ==================== -->
+      <section class="slide" data-slide="5" aria-label="Slajd 6 od 10">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <span class="slide-kicker">Prodajne i marketinške taktike</span>
+            <h2 class="slide-title">Metode koje koriste da bi bili prodavaniji</h2>
+            <div class="title-rule"></div>
+          </header>
+
+          <div class="slide6-layout">
+            <!-- Left Column: Coca-Cola -->
+            <div class="method-column coke">
+              <h3 class="col-heading coke">Metode Coca-Cole</h3>
+              <div class="method-list">
+                <div class="method-item">
+                  <div class="brand-icon-wrap coke" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                  </div>
+                  <p class="method-text">
+                    <strong>Psihologija emocije i navike:</strong> Povezivanje pića sa srećom, porodičnim ručkom i praznicima.
+                  </p>
+                </div>
+
+                <div class="method-item">
+                  <div class="brand-icon-wrap coke" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <circle cx="12" cy="12" r="6"></circle>
+                      <circle cx="12" cy="12" r="2" fill="currentColor"></circle>
+                    </svg>
+                  </div>
+                  <p class="method-text">
+                    <strong>Pravilo „na dohvat ruke“:</strong> Prisutnost u svakom marketu, kiosku i restoranu, uvek u visini očiju.
+                  </p>
+                </div>
+
+                <div class="method-item">
+                  <div class="brand-icon-wrap coke" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 10h3v10H5z"></path>
+                      <path d="M10.5 7h3v13h-3z"></path>
+                      <path d="M16 4h3v16h-3z"></path>
+                    </svg>
+                  </div>
+                  <p class="method-text">
+                    <strong>Pakovanja za svaku priliku:</strong> Od male boce od 0,25l do porodične boce od 2l.
+                  </p>
+                </div>
+              </div>
+              <div class="card-insight-box coke">
+                <strong>Preduzetnički efekat:</strong> Smanjuje otpor kupca pri odluci i pretvara kupovinu u automatsku svakodnevnu naviku.
+              </div>
+            </div>
+
+            <!-- Center Visual Shelf Pillar -->
+            <div class="slide6-center-pillar">
+              <div class="scene-card">
+                <img
+                  src="/src/assets/images/retail_shelf_combo_1796576842415.jpg"
+                  alt="Rashladne vitrine u marketu sa crvenim i plavim pakovanjima u visini očiju"
+                  referrerPolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="scene-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 200 140" width="100%" height="100%">
+                    <text x="100" y="75" text-anchor="middle" fill="#f8fafc" font-family="Oswald, sans-serif" font-size="20">POLICA U VISINI OČIJU</text>
+                  </svg>
+                </div>
+                <div class="scene-scrim" aria-hidden="true"></div>
+                <div class="scene-caption">
+                  <span>Bitka za policu u visini očiju</span>
+                </div>
+              </div>
+              <div class="center-summary-card">
+                <strong>Navika vs. pažnja</strong>
+                Coca-Cola osvaja prisutnošću na svakom koraku, dok Pepsi ruši rutinu kroz izazov ukusa i paket-akcije.
+              </div>
+            </div>
+
+            <!-- Right Column: Pepsi -->
+            <div class="method-column pepsi">
+              <h3 class="col-heading pepsi">Metode Pepsija</h3>
+              <div class="method-list">
+                <div class="method-item">
+                  <div class="brand-icon-wrap pepsi" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 18V5l12-2v13"></path>
+                      <circle cx="6" cy="18" r="3"></circle>
+                      <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                  </div>
+                  <p class="method-text">
+                    <strong>Pop-kultura i poznate ličnosti:</strong> Muzičke i sportske zvezde koje brend čine modernim.
+                  </p>
+                </div>
+
+                <div class="method-item">
+                  <div class="brand-icon-wrap pepsi" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                  </div>
+                  <p class="method-text">
+                    <strong>Testovi ukusa (Pepsi Challenge):</strong> Probaj oba pića bez gledanja etikete i izaberi bolji ukus.
+                  </p>
+                </div>
+
+                <div class="method-item">
+                  <div class="brand-icon-wrap pepsi" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                      <line x1="3" y1="6" x2="21" y2="6"></line>
+                      <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                  </div>
+                  <p class="method-text">
+                    <strong>Vezana prodaja (Cross-promotion):</strong> Paket ponude uz Lay’s, Doritos i lance brze hrane.
+                  </p>
+                </div>
+              </div>
+              <div class="card-insight-box pepsi">
+                <strong>Preduzetnički efekat:</strong> Privlači pažnju novih kupaca, razbija predrasude prema lideru i povećava prodaju u paketu.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLAJD 7 ==================== -->
+      <section class="slide" data-slide="6" aria-label="Slajd 7 od 10">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <span class="slide-kicker">Tržišna dinamika rivalstva</span>
+            <h2 class="slide-title">Međusobna konkurentnost („Cola Wars“)</h2>
+            <div class="title-rule"></div>
+          </header>
+
+          <div class="slide7-layout">
+            <div class="quad-grid">
+              <article class="quad-card clash">
+                <div class="quad-card-head">
+                  <div class="brand-icon-wrap coke" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                  </div>
+                  <span class="quad-num">01</span>
+                </div>
+                <p class="quad-text">
+                  <strong>Stalna akcija i reakcija:</strong> Svaka kampanja jednog brenda izaziva brz odgovor drugog i podstiče kreativnost.
+                </p>
+                <p class="quad-subnote">Kada jedan brend uvede novi ukus ili format, drugi odgovara još jačom promocijom.</p>
+              </article>
+
+              <article class="quad-card clash">
+                <div class="quad-card-head">
+                  <div class="brand-icon-wrap pepsi" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                      <path d="M9 10h6"></path>
+                    </svg>
+                  </div>
+                  <span class="quad-num">02</span>
+                </div>
+                <p class="quad-text">
+                  <strong>Direktno „peckanje“ u reklamama:</strong> Pepsi koristi humor i provokacije, dok Coca-Cola odgovara pričom o originalu i tradiciji.
+                </p>
+                <p class="quad-subnote">Poznati dueli reklama za Super Bowl i praznike decenijama drže pažnju miliona gledalaca.</p>
+              </article>
+
+              <article class="quad-card clash">
+                <div class="quad-card-head">
+                  <div class="brand-icon-wrap coke" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                  </div>
+                  <span class="quad-num">03</span>
+                </div>
+                <p class="quad-text">
+                  <strong>Borba za ekskluzivne ugovore:</strong> Bitka za lance brze hrane (McDonald’s vs. KFC/Pizza Hut), stadione, koncerte i bioskope.
+                </p>
+                <p class="quad-subnote">Ekskluzivni ugovor znači da kupac na tom mestu može da naruči samo jednog proizvođača.</p>
+              </article>
+
+              <article class="quad-card clash">
+                <div class="quad-card-head">
+                  <div class="brand-icon-wrap pepsi" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                      <path d="M4 22h16"></path>
+                      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                    </svg>
+                  </div>
+                  <span class="quad-num">04</span>
+                </div>
+                <p class="quad-text">
+                  <strong>Rezultat rivalstva:</strong> Zajedno su stvorili ogromno svetsko tržište i postali najprepoznatljiviji brendovi pića.
+                </p>
+                <p class="quad-subnote">Umesto da se međusobno unište, podigli su ukupnu potražnju u čitavoj industriji.</p>
+              </article>
+            </div>
+
+            <aside class="arena-side-panel">
+              <div class="scene-card">
+                <img
+                  src="/src/assets/images/cola_wars_arena_1796576845011.jpg"
+                  alt="Sportska arena osvetljena crvenim i plavim reflektorima u borbi za kupce"
+                  referrerPolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="scene-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 240 160" width="100%" height="100%">
+                    <text x="120" y="84" text-anchor="middle" fill="#f8fafc" font-family="Oswald, sans-serif" font-size="24">COLA WARS ARENA</text>
+                  </svg>
+                </div>
+                <div class="scene-scrim" aria-hidden="true"></div>
+                <div class="scene-caption">
+                  <span>Tržišna arena bez predaha</span>
+                </div>
+              </div>
+
+              <div class="arena-takeaway">
+                <h3>Zaključak za preduzetništvo</h3>
+                <p>
+                  Zdrava konkurencija ne dozvoljava opuštanje: ona primorava oba učesnika na stalne inovacije, bolji kvalitet, pametniji marketing i jasniju brigu o željama kupaca.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLAJD 8 ==================== -->
+      <section class="slide" data-slide="7" aria-label="Slajd 8 od 10">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <span class="slide-kicker slide-kicker-red">Argumenti crvene strane</span>
+            <h2 class="slide-title">Zaključak: Zašto je Coca-Cola bolja?</h2>
+            <div class="title-rule red-only"></div>
+          </header>
+
+          <div class="slide8-layout">
+            <aside class="brand-showcase-pillar coke">
+              <div class="pillar-svg-stage">
+                <!-- Custom SVG: Global Trust + Crown + 200+ Countries -->
+                <svg viewBox="0 0 240 245" role="img" aria-label="Ilustracija globalne snage brenda Coca-Cola">
+                  <path d="M 92 42 L 100 20 L 120 33 L 140 20 L 148 42 Z" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.5" stroke-linejoin="round" />
+                  <circle cx="120" cy="142" r="88" fill="rgba(225,29,72,0.16)" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 6" />
+                  <circle cx="120" cy="142" r="64" fill="rgba(136,19,55,0.52)" stroke="#ffe4e6" stroke-width="2.5" />
+                  <ellipse cx="120" cy="142" rx="30" ry="64" fill="none" stroke="rgba(255,228,230,0.45)" stroke-width="1.6" />
+                  <line x1="56" y1="142" x2="184" y2="142" stroke="rgba(255,228,230,0.45)" stroke-width="1.6" />
+                  <text x="120" y="148" text-anchor="middle" font-family="Oswald, sans-serif" font-size="38" font-weight="700" fill="#ffffff">200+</text>
+                  <text x="120" y="172" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" font-weight="700" fill="#fda4af">ZEMALJA SVETA</text>
+                </svg>
+              </div>
+              <div class="pillar-metrics-row">
+                <div class="pillar-metric-tile">
+                  <strong>1886.</strong>
+                  <span>Tradicija brenda</span>
+                </div>
+                <div class="pillar-metric-tile">
+                  <strong>HoReCa #1</strong>
+                  <span>Kafići i restorani</span>
+                </div>
+              </div>
+              <div class="pillar-stat-card">
+                <p class="pillar-stat-big">#1 U SVETU</p>
+                <p class="pillar-stat-desc">Najprepoznatljiviji simbol tradicije, ugostiteljstva i praznične emocije.</p>
+              </div>
+            </aside>
+
+            <div class="quad-grid">
+              <article class="quad-card coke-theme">
+                <div class="quad-card-head">
+                  <div class="brand-icon-wrap coke" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                  </div>
+                  <span class="quad-num">01</span>
+                </div>
+                <p class="quad-text">
+                  <strong>Snaga brenda i globalno poverenje:</strong> Jedan od najvrednijih brendova na svetu kojem kupci veruju generacijama.
+                </p>
+                <p class="quad-subnote">Visoko poverenje znači da kupac bira proizvod bez razmišljanja i prihvata stabilnu cenu.</p>
+              </article>
+
+              <article class="quad-card coke-theme">
+                <div class="quad-card-head">
+                  <div class="brand-icon-wrap coke" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="2" y1="12" x2="22" y2="12"></line>
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                  </div>
+                  <span class="quad-num">02</span>
+                </div>
+                <p class="quad-text">
+                  <strong>Nenadmašna distribucija i prodaja:</strong> Prisutna u preko 200 zemalja sa najvećom ukupnom prodajom i dominacijom u ugostiteljstvu.
+                </p>
+                <p class="quad-subnote">Snaga logistike i ugovora sa restoranima i kafićima obezbeđuje stalnu prednost na terenu.</p>
+              </article>
+
+              <article class="quad-card coke-theme">
+                <div class="quad-card-head">
+                  <div class="brand-icon-wrap coke" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                  </div>
+                  <span class="quad-num">03</span>
+                </div>
+                <p class="quad-text">
+                  <strong>Celogodišnja i praznična dominacija:</strong> Cele godine gradi naviku, a zimi i za praznike pobeđuje emocijom.
+                </p>
+                <p class="quad-subnote">Praznične kampanje stvaraju porodičnu tradiciju koja se prenosi sa starijih na mlađe.</p>
+              </article>
+
+              <article class="quad-card coke-theme">
+                <div class="quad-card-head">
+                  <div class="brand-icon-wrap coke" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                      <path d="M4 22h16"></path>
+                    </svg>
+                  </div>
+                  <span class="quad-num">04</span>
+                </div>
+                <p class="quad-text">
+                  <strong>Doslednost identiteta:</strong> Ne menja svoj osnovni stil zbog prolaznih trendova — ona postavlja pravila.
+                </p>
+                <p class="quad-subnote">Jasan i nepromenljiv identitet čuva prepoznatljivost brenda kroz čitave vekove.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLAJD 9 ==================== -->
+      <section class="slide" data-slide="8" aria-label="Slajd 9 od 10">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <span class="slide-kicker slide-kicker-blue">Argumenti plave strane</span>
+            <h2 class="slide-title">Zaključak: Zašto je Pepsi bolji?</h2>
+            <div class="title-rule blue-only"></div>
+          </header>
+
+          <div class="slide9-layout">
+            <div class="quad-grid">
+              <article class="quad-card pepsi-theme">
+                <div class="quad-card-head">
+                  <div class="brand-icon-wrap pepsi" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                  </div>
+                  <span class="quad-num">01</span>
+                </div>
+                <p class="quad-text">
+                  <strong>Hrabrost, inovativnost i prilagodljivost:</strong> Kao izazivač brže prihvata nove trendove, menja dizajn i uvodi nove ukuse.
+                </p>
+                <p class="quad-subnote">Fleksibilnost omogućava brendu da uvek deluje sveže i u korak sa aktuelnim vremenom.</p>
+              </article>
+
+              <article class="quad-card pepsi-theme">
+                <div class="quad-card-head">
+                  <div class="brand-icon-wrap pepsi" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 18V5l12-2v13"></path>
+                      <circle cx="6" cy="18" r="3"></circle>
+                      <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                  </div>
+                  <span class="quad-num">02</span>
+                </div>
+                <p class="quad-text">
+                  <strong>Jača veza sa mladima i pop-kulturom:</strong> Kroz muziku, sport, gejming i mreže govori jezikom mlađih generacija.
+                </p>
+                <p class="quad-subnote">Aktivno prisustvo na koncertima, u e-sportu i na društvenim mrežama stvara novu bazu fanova.</p>
+              </article>
+
+              <article class="quad-card pepsi-theme">
+                <div class="quad-card-head">
+                  <div class="brand-icon-wrap pepsi" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                      <polyline points="17 6 23 6 23 12"></polyline>
+                    </svg>
+                  </div>
+                  <span class="quad-num">03</span>
+                </div>
+                <p class="quad-text">
+                  <strong>Pametnija šira strategija (PepsiCo):</strong> Spoj pića i najprodavanijih grickalica na svetu donosi ogromnu prednost u paket-prodaji.
+                </p>
+                <p class="quad-subnote">Sinergija sa brendovima kao što su Lay’s i Doritos osvaja više mesta na policama i u korpi.</p>
+              </article>
+
+              <article class="quad-card pepsi-theme">
+                <div class="quad-card-head">
+                  <div class="brand-icon-wrap pepsi" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                  </div>
+                  <span class="quad-num">04</span>
+                </div>
+                <p class="quad-text">
+                  <strong>Fokus na ukus (Pepsi Challenge):</strong> Kada se skloni etiketa i navika, veliki broj kupaca bira Pepsi zbog ukusa.
+                </p>
+                <p class="quad-subnote">Testovi na slepo dokazuju da snažan marketing nije jedini adut — sam proizvod pobeđuje u čaši.</p>
+              </article>
+            </div>
+
+            <aside class="brand-showcase-pillar pepsi">
+              <div class="pillar-svg-stage">
+                <!-- Custom SVG: PepsiCo Synergy + Pepsi Challenge -->
+                <svg viewBox="0 0 240 245" role="img" aria-label="Ilustracija PepsiCo sinergije i testa ukusa">
+                  <circle cx="120" cy="124" r="92" fill="rgba(59,130,246,0.16)" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6 6" />
+                  <polygon points="132,40 86,128 120,128 106,208 156,116 122,116" fill="#93c5fd" opacity="0.28" />
+                  <rect x="44" y="94" width="64" height="74" rx="10" fill="rgba(30,58,138,0.88)" stroke="#93c5fd" stroke-width="2" />
+                  <text x="76" y="138" text-anchor="middle" font-family="Oswald, sans-serif" font-size="22" font-weight="700" fill="#ffffff">PIĆE</text>
+                  <rect x="132" y="94" width="64" height="74" rx="10" fill="rgba(29,78,216,0.88)" stroke="#dbeafe" stroke-width="2" />
+                  <text x="164" y="138" text-anchor="middle" font-family="Oswald, sans-serif" font-size="18" font-weight="700" fill="#ffffff">ČIPS</text>
+                  <circle cx="120" cy="131" r="18" fill="#090d16" stroke="#ffffff" stroke-width="2" />
+                  <text x="120" y="138" text-anchor="middle" font-family="Oswald, sans-serif" font-size="20" font-weight="700" fill="#ffffff">+</text>
+                </svg>
+              </div>
+              <div class="pillar-metrics-row">
+                <div class="pillar-metric-tile">
+                  <strong>1898.</strong>
+                  <span>Hrabar izazivač</span>
+                </div>
+                <div class="pillar-metric-tile">
+                  <strong>Lay’s +</strong>
+                  <span>Paket sinergija</span>
+                </div>
+              </div>
+              <div class="pillar-stat-card">
+                <p class="pillar-stat-big">PEPSICO EFEKAT</p>
+                <p class="pillar-stat-desc">Hrabre inovacije, kultura mladih i pobednička kombinacija pića i grickalica.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLAJD 10 ==================== -->
+      <section class="slide" data-slide="9" aria-label="Slajd 10 od 10">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <span class="slide-kicker slide-kicker-split">
+              <span class="slide-kicker-red">Diskusija</span>
+              <span>·</span>
+              <span class="slide-kicker-blue">Čas preduzetništva</span>
+            </span>
+            <h2 class="slide-title">Šta vi mislite? – Pitanja za odeljenje</h2>
+            <div class="title-rule"></div>
+          </header>
+
+          <div class="discussion-stack">
+            <div class="question-grid">
+              <article class="question-card">
+                <div>
+                  <div class="question-head">
+                    <span class="question-index">01</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                  </div>
+                  <p class="question-topic" style="margin-top: 8px;">Odlučivanje kupaca</p>
+                </div>
+                <div class="question-media">
+                  <img
+                    src="/src/assets/images/shop_choice_decision_1796577561654.jpg"
+                    alt="Kupac otvara rashladnu vitrinu sa crvenim i plavim napicima"
+                    referrerPolicy="no-referrer"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="scene-fallback" aria-hidden="true">
+                    <svg viewBox="0 0 220 90" width="100%" height="100%">
+                      <text x="110" y="52" text-anchor="middle" fill="#ffe4e6" font-family="Oswald, sans-serif" font-size="18">IZBOR U PRODAVNICI</text>
+                    </svg>
+                  </div>
+                </div>
+                <p class="question-body">
+                  Kada uđete u prodavnicu ili kafić, šta češće birate — Coca-Colu ili Pepsi, i šta najviše utiče na vaš izbor (ukus, navika, cena ili reklama)?
+                </p>
+                <div class="question-prompt">
+                  Podsticaj za razmišljanje: Razmislite da li odluku donosite svesno po ukusu ili po navici i dostupnosti na polici.
+                </div>
+              </article>
+
+              <article class="question-card mid">
+                <div>
+                  <div class="question-head">
+                    <span class="question-index">02</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                      <circle cx="9" cy="10" r="1" fill="#334155"></circle>
+                      <circle cx="12" cy="10" r="1" fill="#334155"></circle>
+                      <circle cx="15" cy="10" r="1" fill="#334155"></circle>
+                    </svg>
+                  </div>
+                  <p class="question-topic" style="margin-top: 8px;">Emocija vs. trend</p>
+                </div>
+                <div class="question-media">
+                  <img
+                    src="/src/assets/images/holiday_music_emotion_1796577560795.jpg"
+                    alt="Praznični porodični sto naspram koncerta i snimanja za društvene mreže"
+                    referrerPolicy="no-referrer"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="scene-fallback" aria-hidden="true">
+                    <svg viewBox="0 0 220 90" width="100%" height="100%">
+                      <text x="110" y="52" text-anchor="middle" fill="#f8fafc" font-family="Oswald, sans-serif" font-size="18">EMOCIJA vs. TREND</text>
+                    </svg>
+                  </div>
+                </div>
+                <p class="question-body">
+                  Koja marketinška strategija vam je bliža: emotivne i praznične kampanje (Coca-Cola) ili brze kampanje sa muzičkim zvezdama, sportistima i humorom (Pepsi)?
+                </p>
+                <div class="question-prompt">
+                  Podsticaj za razmišljanje: Koja reklama vas duže drži — ona koja budi emociju ili ona koju podelite na društvenim mrežama?
+                </div>
+              </article>
+
+              <article class="question-card blue">
+                <div>
+                  <div class="question-head">
+                    <span class="question-index">03</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 18h6"></path>
+                      <path d="M10 22h4"></path>
+                      <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+                    </svg>
+                  </div>
+                  <p class="question-topic" style="margin-top: 8px;">Preduzetnička strategija</p>
+                </div>
+                <div class="question-media">
+                  <img
+                    src="/src/assets/images/startup_strategy_chess_1796577561551.jpg"
+                    alt="Šahovske figure crvenog kralja i plavog skakača kao simbol tržišne strategije"
+                    referrerPolicy="no-referrer"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="scene-fallback" aria-hidden="true">
+                    <svg viewBox="0 0 220 90" width="100%" height="100%">
+                      <text x="110" y="52" text-anchor="middle" fill="#dbeafe" font-family="Oswald, sans-serif" font-size="18">STRATEGIJA BIZNISA</text>
+                    </svg>
+                  </div>
+                </div>
+                <p class="question-body">
+                  Kada biste vi pokretali svoj biznis na tržištu gde već postoji jak lider, da li biste igrali na sigurnost i tradiciju kao Coca-Cola ili na hrabrost i izazov kao Pepsi?
+                </p>
+                <div class="question-prompt">
+                  Podsticaj za razmišljanje: Kako novi preduzetnik može da se izdvoji kada kupci već imaju omiljeni brend?
+                </div>
+              </article>
+            </div>
+
+            <div class="finale-banner">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <p class="finale-text">Hvala na pažnji!</p>
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Control Panel -->
+    <footer class="control-dock" aria-label="Kontrole prezentacije">
+      <button id="prevBtn" class="nav-btn" type="button" aria-label="Prethodni slajd">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>Prethodni</span>
+      </button>
+
+      <div class="progress-cluster">
+        <nav class="dots-row" id="dotsContainer" aria-label="Izbor slajda"></nav>
+        <div class="progress-bar-track" aria-hidden="true">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+
+      <span id="slideCounter" class="slide-counter" aria-live="polite">1 / 10</span>
+
+      <button id="nextBtn" class="nav-btn" type="button" aria-label="Sledeći slajd">
+        <span>Sledeći</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </footer>
+
+    <script>
+      (function () {
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const startDeckBtn = document.getElementById('startDeckBtn');
+        const slideCounter = document.getElementById('slideCounter');
+        const progressBarFill = document.getElementById('progressBarFill');
+        const dotsContainer = document.getElementById('dotsContainer');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const fsIconExpand = document.getElementById('fsIconExpand');
+        const fsIconCompress = document.getElementById('fsIconCompress');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        let currentIndex = 0;
+
+        const dotButtons = slides.map((_, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'slide-dot' + (idx === 0 ? ' active' : '');
+          btn.setAttribute('aria-label', 'Slajd ' + (idx + 1));
+          if (idx === 0) {
+            btn.setAttribute('aria-current', 'step');
+          }
+          btn.addEventListener('click', () => goToSlide(idx));
+          dotsContainer.appendChild(btn);
+          return btn;
+        });
+
+        function renderSlideState(targetIndex, prevIndex) {
+          slides.forEach((slide, idx) => {
+            slide.classList.remove('active', 'exit-left', 'exit-right');
+            if (idx === targetIndex) {
+              slide.classList.add('active');
+            } else if (idx === prevIndex) {
+              slide.classList.add(targetIndex > prevIndex ? 'exit-left' : 'exit-right');
+            } else {
+              slide.classList.add(idx < targetIndex ? 'exit-left' : 'exit-right');
+            }
+          });
+
+          dotButtons.forEach((dot, idx) => {
+            const isActive = idx === targetIndex;
+            dot.classList.toggle('active', isActive);
+            if (isActive) {
+              dot.setAttribute('aria-current', 'step');
+            } else {
+              dot.removeAttribute('aria-current');
+            }
+          });
+
+          slideCounter.textContent = (targetIndex + 1) + ' / ' + totalSlides;
+          progressBarFill.style.width = (((targetIndex + 1) / totalSlides) * 100) + '%';
+          prevBtn.disabled = targetIndex === 0;
+          nextBtn.disabled = targetIndex === totalSlides - 1;
+          document.body.dataset.slide = String(targetIndex + 1);
+        }
+
+        function goToSlide(nextIndex) {
+          const clamped = Math.max(0, Math.min(totalSlides - 1, nextIndex));
+          if (clamped === currentIndex) return;
+          const previous = currentIndex;
+          currentIndex = clamped;
+          renderSlideState(currentIndex, previous);
+        }
+
+        function toggleFullscreen() {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        }
+
+        function syncFullscreenIcons() {
+          const isFs = Boolean(document.fullscreenElement);
+          fsIconExpand.style.display = isFs ? 'none' : 'block';
+          fsIconCompress.style.display = isFs ? 'block' : 'none';
+        }
+
+        function imageToDataUrl(imgEl) {
+          try {
+            if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) return null;
+            const canvas = document.createElement('canvas');
+            canvas.width = imgEl.naturalWidth;
+            canvas.height = imgEl.naturalHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(imgEl, 0, 0);
+            return canvas.toDataURL('image/jpeg', 0.9);
+          } catch {
+            return null;
+          }
+        }
+
+        function downloadStandaloneHtml() {
+          const clonedDoc = document.documentElement.cloneNode(true);
+          const liveImgs = Array.from(document.querySelectorAll('img'));
+          const clonedImgs = Array.from(clonedDoc.querySelectorAll('img'));
+          liveImgs.forEach((liveImg, i) => {
+            const dataUrl = imageToDataUrl(liveImg);
+            if (clonedImgs[i] && dataUrl) {
+              clonedImgs[i].setAttribute('src', dataUrl);
+            }
+          });
+          clonedDoc.querySelectorAll('script[src*="@vite"], script[src*="vite/client"]').forEach((el) => el.remove());
+          const clonedSlides = clonedDoc.querySelectorAll('.slide');
+          clonedSlides.forEach((s, i) => {
+            s.classList.remove('active', 'exit-left', 'exit-right');
+            if (i === 0) s.classList.add('active');
+          });
+          const clonedCounter = clonedDoc.getElementById('slideCounter');
+          if (clonedCounter) clonedCounter.textContent = '1 / ' + totalSlides;
+          const clonedFill = clonedDoc.getElementById('progressBarFill');
+          if (clonedFill) clonedFill.style.width = (100 / totalSlides) + '%';
+          const clonedDots = clonedDoc.getElementById('dotsContainer');
+          if (clonedDots) clonedDots.innerHTML = '';
+
+          const htmlString = '<!doctype html>\n' + clonedDoc.outerHTML;
+          const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'Coca-Cola-vs-Pepsi-Prezentacija.html';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+        if (startDeckBtn) {
+          startDeckBtn.addEventListener('click', () => goToSlide(1));
+        }
+        fullscreenBtn.addEventListener('click', toggleFullscreen);
+        downloadBtn.addEventListener('click', downloadStandaloneHtml);
+        document.addEventListener('fullscreenchange', syncFullscreenIcons);
+
+        document.addEventListener('keydown', (event) => {
+          if (event.metaKey || event.ctrlKey || event.altKey) return;
+          if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ' || event.code === 'Space') {
+            event.preventDefault();
+            goToSlide(currentIndex + 1);
+          } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+            event.preventDefault();
+            goToSlide(currentIndex - 1);
+          } else if (event.key === 'Home') {
+            event.preventDefault();
+            goToSlide(0);
+          } else if (event.key === 'End') {
+            event.preventDefault();
+            goToSlide(totalSlides - 1);
+          } else if (event.key === 'f' || event.key === 'F') {
+            event.preventDefault();
+            toggleFullscreen();
+          }
+        });
+
+        let touchStartX = null;
+        document.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+          }
+        }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+          if (touchStartX === null || !e.changedTouches || e.changedTouches.length === 0) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(dx) > 50) {
+            goToSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+          }
+        }, { passive: true });
+
+        const params = new URLSearchParams(window.location.search);
+        const requestedSlide = parseInt(params.get('slide') || '1', 10);
+        const initialIndex = Number.isFinite(requestedSlide)
+          ? Math.max(0, Math.min(totalSlides - 1, requestedSlide - 1))
+          : 0;
+        currentIndex = initialIndex;
+        renderSlideState(currentIndex, -1);
+      })();
+    </script>
+  </body>
+</html>
